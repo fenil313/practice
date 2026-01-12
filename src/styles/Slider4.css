@@ -1,0 +1,122 @@
+.circle-carousel {
+  height: 100vh;
+  background: radial-gradient(circle at top, #111, #050505);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  --accent: #ffb703;
+}
+
+/* VIEWPORT */
+.viewport {
+  width: 100%;
+  overflow-x: scroll;
+  scrollbar-width: none;
+  z-index: 2;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  display: flex;
+  gap: 90px;
+  padding: 0 45vw;
+}
+
+/* SLIDES */
+.slide {
+  flex: 0 0 auto;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.8);
+  filter: blur(2px);
+  opacity: 0.5;
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active {
+  transform: scale(1);
+  filter: blur(0);
+  opacity: 1;
+  z-index: 2;
+}
+
+/* IMAGE CIRCLE */
+.image-circle {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  animation: float 8s ease-in-out infinite;
+  position: relative;
+}
+
+/* SOFT GLOW */
+.image-circle::after {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  background: radial-gradient(circle, var(--accent), transparent 60%);
+  filter: blur(45px);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+/* FLOATING */
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(12px, -10px); }
+  50% { transform: translate(-10px, 8px); }
+  75% { transform: translate(10px, 14px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ===== CIRCULAR BUTTON UI ===== */
+.circle-controls {
+  position: absolute;
+  bottom: 60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.03);
+}
+
+.circle-controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.circle-controls button:hover {
+  background: var(--accent);
+  transform: scale(1.1);
+}
+
+/* Subtle rotation */
+.circle-controls {
+  animation: rotateSlow 20s linear infinite;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

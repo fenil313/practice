@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.netflix-slider {
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: #141414;
+  font-family: 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+}
+
+.main-image {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: brightness(0.7);
+}
+
+.gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.3) 0%,
+    rgba(0,0,0,0.7) 50%,
+    rgba(0,0,0,0.9) 100%
+  );
+}
+
+/* NETFLIX THUMBNAIL NAVIGATION */
+.thumbnail-nav {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  max-width: 90%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.thumbnail-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb {
+  min-width: 120px;
+  height: 70px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  border: 3px solid transparent;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.thumb:hover {
+  transform: scale(1.05);
+  border-color: #e50914;
+  box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+}
+
+.thumb.active {
+  border-color: #e50914;
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+  transform: scale(1.1);
+}
+
+.thumb.active img {
+  filter: brightness(1.2);
+}
+
+.thumb-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(229,9,20,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.thumb.active .thumb-glow,
+.thumb:hover .thumb-glow {
+  opacity: 1;
+}
+
+/* Navigation Arrows */
+.nav-prev,
+.nav-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(229, 9, 20, 0.9);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.nav-prev:hover,
+.nav-next:hover {
+  background: #e50914;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav-prev { left: 2rem; }
+.nav-next { right: 2rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .thumbnail-nav {
+    bottom: 1rem;
+    gap: 0.5rem;
+  }
+  
+  .thumb {
+    min-width: 80px;
+    height: 50px;
+  }
+  
+  .nav-prev, .nav-next {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}

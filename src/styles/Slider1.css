@@ -1,0 +1,99 @@
+/* Wrapper */
+.stylish-slider {
+  width: 100%;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* Slide Card */
+.slide-card {
+  position: relative;
+  margin: 15px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.slide-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Image */
+.slide-card img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.slide-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.15),
+    transparent
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.slide-card:hover .overlay {
+  opacity: 1;
+}
+
+/* Overlay Text */
+.overlay h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Carousel Dots */
+.react-multi-carousel-dot button {
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  box-shadow: none;
+}
+
+.react-multi-carousel-dot--active button {
+  background: #ffffff;
+  width: 14px;
+  height: 14px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .slide-card img {
+    height: 280px;
+  }
+
+  .overlay h3 {
+    font-size: 1.3rem;
+  }
+
+  .overlay p {
+    font-size: 0.9rem;
+  }
+}
